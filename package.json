@@ -1,6 +1,6 @@
 {
   "name": "opencode-telegram-remote",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "A Telegram remote control for OpenCode (V2 plugin): chat with any window from your phone, switch models & sessions, and get desktop replies pushed back in real time.",
   "type": "module",
   "main": "./src/index.js",
