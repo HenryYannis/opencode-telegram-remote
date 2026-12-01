@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, unlinkSync, existsSync, appendFileSync } f
 import { join } from "node:path";
 import { homedir } from "node:os";
 import {
+  BOT_COMMANDS,
   asMessageList,
   asSessionList,
   createDeliveryTracker,
@@ -614,6 +615,10 @@ export default Plugin.define({
         drop_pending_updates: true,
         onStart: (botInfo) => {
           debugLog(`Bot @${botInfo.username} polling active!`);
+          bot.api
+            .setMyCommands(BOT_COMMANDS)
+            .then(() => bot.api.setChatMenuButton({ menu_button: { type: "commands" } }))
+            .catch((err) => debugLog("Failed to register bot commands: " + err.message));
         },
       })
       .catch((err) => {

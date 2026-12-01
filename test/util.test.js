@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  BOT_COMMANDS,
   asMessageList,
   asModelList,
   asSessionList,
@@ -116,5 +117,18 @@ describe("textEndedLockKey", () => {
     assert.equal(textEndedLockKey("abc", 2), "abc:2");
     assert.equal(textEndedLockKey("abc", undefined), "abc:0");
     assert.equal(textEndedLockKey(null, 0), null);
+  });
+});
+
+describe("BOT_COMMANDS", () => {
+  it("contains valid unique Telegram bot commands", () => {
+    assert.ok(BOT_COMMANDS.length > 0);
+    const seen = new Set();
+    for (const item of BOT_COMMANDS) {
+      assert.match(item.command, /^[a-z0-9_]{1,32}$/);
+      assert.ok(item.description.length >= 3 && item.description.length <= 256);
+      assert.equal(seen.has(item.command), false);
+      seen.add(item.command);
+    }
   });
 });

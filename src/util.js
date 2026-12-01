@@ -145,3 +145,17 @@ export function normalizeModels(result) {
     })
     .filter((m) => m.providerID && m.id);
 }
+
+/**
+ * Telegram Bot slash commands registered via setMyCommands so the "/" menu
+ * button appears on the left of the input box.
+ */
+export const BOT_COMMANDS = [
+  { command: "current", description: "绑定桌面端当前窗口" },
+  { command: "model", description: "查看并切换当前会话模型" },
+  { command: "sessions", description: "查看并切换会话" },
+  { command: "new", description: "创建一个新会话" },
+  { command: "status", description: "查看当前绑定会话与目录状态" },
+  { command: "abort", description: "中止正在运行的任务" },
+  { command: "start", description: "查看帮助与可用命令" },
+];
